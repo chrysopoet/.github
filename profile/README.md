@@ -14,4 +14,4 @@ We follow the task all the way to a verified result.
 
 ---
 
-Our sister project [Apeiron Garden](https://github.com/apeiron-garden) studies how intelligence develops and discovers its own limits.
+**Our projects** · [cr8ops](https://github.com/cr8ops) · [Apeiron Garden](https://github.com/apeiron-garden) · [Chrysopoet](https://github.com/chrysopoet) · [Materith](https://github.com/materith) · [Ordinith](https://github.com/ordinith)
