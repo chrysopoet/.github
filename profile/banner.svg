@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="254" viewBox="0 0 1000 254" role="img" aria-labelledby="title">
+  <title id="title">Chrysopoet · The art of transmutation.</title>
+  <defs>
+    <radialGradient id="glow" cx="81%" cy="50%" r="52%">
+      <stop stop-color="#523427"/><stop offset="1" stop-color="#211b25"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="254" rx="14" fill="url(#glow)"/>
+  <path d="M54 52H122" stroke="#ffd287" stroke-width="2"/>
+  <text x="50" y="135" fill="#fff5df" font-family="Georgia, 'Times New Roman', serif" font-size="76">Chrysopoet</text>
+  <text x="54" y="191" fill="#ffd287" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="32">The art of transmutation.</text>
+  <g transform="translate(814 127)" stroke="#ffd287" fill="none">
+    <circle r="103" opacity=".42" stroke-dasharray="1 6" stroke-width="3"/>
+    <circle r="85" stroke-width="1.5"/>
+    <path d="M-139 0H139M0-107V107" opacity=".28"/>
+    <path d="M0-85L74 43H-74ZM0 85L74-43H-74Z" stroke-width="1.7"/>
+    <circle r="42.5" stroke-width="1.8"/>
+    <circle r="24" opacity=".5"/>
+    <circle r="12" fill="#ffd287"/>
+    <g fill="#211b25" stroke-width="2"><circle transform="rotate(0)" cy="-85" r="4"/><circle transform="rotate(60)" cy="-85" r="4"/><circle transform="rotate(120)" cy="-85" r="4"/><circle transform="rotate(180)" cy="-85" r="4"/><circle transform="rotate(240)" cy="-85" r="4"/><circle transform="rotate(300)" cy="-85" r="4"/></g>
+  </g>
+</svg>
