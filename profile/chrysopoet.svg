@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">Chrysopoet · The solar seal</title>
+  <defs>
+    <radialGradient id="hearth">
+      <stop stop-color="#83441e"/><stop offset=".62" stop-color="#432729"/><stop offset="1" stop-color="#211b25"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".28" y2="1">
+      <stop stop-color="#fff3bc"/><stop offset=".55" stop-color="#ffd287"/><stop offset="1" stop-color="#efa348"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#hearth)"/>
+  <g transform="translate(256 256)" fill="none" stroke="url(#gold)" stroke-linejoin="round">
+    <circle r="200" stroke-width="10"/>
+    <path d="M0-200 173.2 100H-173.2ZM0 200-173.2-100H173.2Z" stroke-width="19"/>
+    <circle r="71" stroke-width="12"/>
+    <circle r="34" fill="#ffe59f" stroke="none"/>
+    <g fill="#fff1bc" stroke="none">
+      <circle cy="-200" r="15"/><circle cx="173.2" cy="-100" r="15"/>
+      <circle cx="173.2" cy="100" r="15"/><circle cy="200" r="15"/>
+      <circle cx="-173.2" cy="100" r="15"/><circle cx="-173.2" cy="-100" r="15"/>
+    </g>
+  </g>
+</svg>
