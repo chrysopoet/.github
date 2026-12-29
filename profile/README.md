@@ -1,16 +1,17 @@
 ![Chrysopoet — The art of transmutation.](https://raw.githubusercontent.com/chrysopoet/.github/main/profile/banner.svg)
 
-## How little does useful intelligence require?
+## Building blocks for local AI
 
-We build software for running AI models locally. Our goal is to make more useful work possible on the hardware people already own.
+We build small, composable Rust building blocks from which developers create local AI solutions on the hardware they already own.
 
-Take a coding task on a laptop. A smaller model might fit in memory, yet need several more attempts to produce a working change. Which system actually saved time?
+Running an AI agent or local model well takes more than weights. Untrusted code needs hardware isolation without draining RAM, credentials must stay outside the sandbox, prompts need focused evidence, and performance claims need reproducible measurement.
 
-We follow the task all the way to a verified result.
+We design each capability as an independent, testable component with a narrow interface:
 
-- **Inference.** Which parts of a model need to run for this request?
-- **Memory.** What can the machine retrieve when needed, and what must it keep close?
-- **Reasoning.** How small can the model become while it still solves unfamiliar problems?
+- **Isolated execution.** Run agent commands offline in a hardware-isolated Linux process VM with copy-on-write diffs, bash-level rewind, and fast session forks.
+- **Controlled boundaries.** Enforce outbound allowlists and substitute secrets outside the sandbox, with signed audit records of what ran.
+- **Hardware fit and measurement.** Estimate memory and cache fit before loading models, coordinate shared machine limits, and compare runs with exact statistics.
+- **Focused context and agent loops.** Cut noisy command output while preserving diagnostics, and compose verified coding-agent workflows.
 
 ---
 
