@@ -1,17 +1,15 @@
 ![Chrysopoet — The art of transmutation.](https://raw.githubusercontent.com/chrysopoet/.github/main/profile/banner.svg)
 
-## Building blocks for local AI
+## Composable Rust components for local AI
 
-We build small, composable Rust building blocks from which developers create local AI solutions on the hardware they already own.
+Small, independent Rust building blocks for running AI models and coding agents locally on existing hardware.
 
-Running an AI agent or local model well takes more than weights. Untrusted code needs hardware isolation without draining RAM, credentials must stay outside the sandbox, prompts need focused evidence, and performance claims need reproducible measurement.
+- **Isolated execution** — Offline hardware-isolated Linux process VMs with copy-on-write diffs, command rewind, and fast session forks.
+- **Controlled boundaries** — Outbound network allowlists, credential substitution outside the sandbox, and signed execution receipts.
+- **Hardware fit and measurement** — Memory and cache fit estimation, shared machine limits, and statistical run comparisons.
+- **Focused context and agent loops** — Diagnostic-preserving output condensation and verified coding-agent workflows.
 
-We design each capability as an independent, testable component with a narrow interface:
-
-- **Isolated execution.** Run agent commands offline in a hardware-isolated Linux process VM with copy-on-write diffs, bash-level rewind, and fast session forks.
-- **Controlled boundaries.** Enforce outbound allowlists and substitute secrets outside the sandbox, with signed audit records of what ran.
-- **Hardware fit and measurement.** Estimate memory and cache fit before loading models, coordinate shared machine limits, and compare runs with exact statistics.
-- **Focused context and agent loops.** Cut noisy command output while preserving diagnostics, and compose verified coding-agent workflows.
+Each capability keeps a narrow, testable interface so developers can adopt components individually or compose them together.
 
 ---
 
