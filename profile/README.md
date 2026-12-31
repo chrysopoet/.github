@@ -4,6 +4,33 @@
 
 Small, independent Rust tools and libraries for running AI models and coding agents locally on your own hardware — **easy to start with one command, composable down to raw primitives when you want full control.**
 
+<table>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/poet"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/poet.png" width="56" height="56" alt=""><br><strong>poet</strong></a><br>Find installed tools and run them from one command.</td>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/sandbox"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/sandbox.png" width="56" height="56" alt=""><br><strong>sandbox</strong></a><br>Run coding agents in isolation and review their changes.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/filter"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/filter.png" width="56" height="56" alt=""><br><strong>filter</strong></a><br>Shorten build logs while keeping errors and tracebacks.</td>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/fit"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/fit.png" width="56" height="56" alt=""><br><strong>fit</strong></a><br>Estimate memory needs before loading a model.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/eval"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/eval.png" width="56" height="56" alt=""><br><strong>eval</strong></a><br>Compare commands and models in repeatable trials.</td>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/proxy"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/proxy.png" width="56" height="56" alt=""><br><strong>proxy</strong></a><br>Control which services a sandbox can reach.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/examples"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/examples.png" width="56" height="56" alt=""><br><strong>examples</strong></a><br>Try complete workflows built from these tools.</td>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/budget"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/budget.png" width="56" height="56" alt=""><br><strong>budget</strong></a><br>Share memory and disk limits across local jobs.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/vm"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/vm.png" width="56" height="56" alt=""><br><strong>vm</strong></a><br>Run Linux processes in a virtual machine and save snapshots.</td>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/workspace"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/workspace.png" width="56" height="56" alt=""><br><strong>workspace</strong></a><br>Keep project data organized across tools.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/proc"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/proc.png" width="56" height="56" alt=""><br><strong>proc</strong></a><br>Supervise process trees and measure memory use.</td>
+<td width="50%" valign="top"><a href="https://github.com/chrysopoet/seal"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/seal.png" width="56" height="56" alt=""><br><strong>seal</strong></a><br>Sign audit records and verify their history.</td>
+</tr>
+</table>
+
 Every tool follows the same naming rule: one plain-English verb (`poet-sandbox`, `poet-filter`, `poet-fit`, `poet-eval`, `poet-proxy`, …), usable directly as `poet-<verb>` or through the single [`poet`](https://github.com/chrysopoet/poet) front-door CLI (`poet <verb>`).
 
 ### Quick start (macOS Apple silicon)
@@ -38,6 +65,9 @@ Run `poet` with no arguments to see installed verbs, or `poet doctor` to check y
 
 ---
 
+<details>
+<summary>Tool reference and installation options</summary>
+
 ### Stage 1 · Start here (Starter bundle via `poet`)
 
 Five focused tools you can try in under five minutes. Every one works standalone or via `poet <verb>`.
@@ -71,6 +101,8 @@ Zero internal dependencies — adopt individually in your own Rust projects or c
 | [**workspace**](https://github.com/chrysopoet/workspace) | `poet-workspace` | Cross-tool project workspaces, per-product data directories, and live-process holds. |
 | [**proc**](https://github.com/chrysopoet/proc) | `poet-proc` | Cross-platform process-tree supervisor and physical memory footprint measurement. |
 | [**seal**](https://github.com/chrysopoet/seal) | `poet-seal` | Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries. |
+
+</details>
 
 ---
 
