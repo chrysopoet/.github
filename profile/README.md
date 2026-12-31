@@ -1,4 +1,4 @@
-![Chrysopoet — The art of transmutation.](https://raw.githubusercontent.com/chrysopoet/.github/main/profile/banner.svg)
+![chrysopoet — A walled garden for local AI.](https://raw.githubusercontent.com/chrysopoet/.github/main/profile/banner.png)
 
 ## Composable Rust building blocks for local AI
 
