@@ -2,59 +2,75 @@
 
 ## Composable Rust building blocks for local AI
 
-Small, independent Rust components for running AI models and coding agents locally on existing hardware—led by offline hardware-isolated sandboxes on Apple silicon, secret-substituting egress proxies, and deterministic measurement and fit tools.
+Small, independent Rust tools and libraries for running AI models and coding agents locally on your own hardware — **easy to start with one command, composable down to raw primitives when you want full control.**
 
-### Quick install (macOS Apple silicon)
+Every tool follows the same naming rule: one plain-English verb (`poet-sandbox`, `poet-filter`, `poet-fit`, `poet-eval`, `poet-proxy`, …), usable directly as `poet-<verb>` or through the single [`poet`](https://github.com/chrysopoet/poet) front-door CLI (`poet <verb>`).
 
-```sh
-brew install chrysopoet/tap/ampoule
-```
+### Quick start (macOS Apple silicon)
 
-Run an offline hardware-isolated command in any Git repository, review writes as a diff, rewind bash mutations, or fan out parallel VM clones:
+Install the starter bundle (the `poet` front door plus the five everyday tools):
 
 ```sh
-ampoule run -- sh -c 'echo hello > greeting.txt'
-ampoule diff
-ampoule apply    # or: ampoule discard
+brew install chrysopoet/tap/poet
 ```
 
-See [`chrysopoet/examples`](https://github.com/chrysopoet/examples) for runnable end-to-end blueprints (sandboxed agent runner, parallel isolated evals, egress guard, hardware-aware model launcher, and budgeted rollouts).
+Or install any single block standalone (`brew install chrysopoet/tap/poet-sandbox`, `poet-filter`, `poet-fit`, `poet-eval`, `poet-proxy`, `poet-budget`).
+
+Try a hardware-isolated command in any Git repository, inspect what it wrote, and apply or discard it:
+
+```sh
+poet sandbox -- sh -c 'echo hello > greeting.txt'
+poet sandbox diff
+poet sandbox apply    # or: poet sandbox discard
+```
+
+Run `poet` with no arguments to see installed verbs, or `poet doctor` to check your setup.
 
 ---
 
-### Isolation & Execution
+### Where should I start?
 
-| Repository | Description |
-|---|---|
-| [**ampoule**](https://github.com/chrysopoet/ampoule) | Local hardware-isolated sandbox for AI coding agents on Apple silicon: copy-on-write diffs, bash-level checkpoint/rewind, parallel forks, signed receipts, PreToolUse hooks, and MCP server (`ampoule-hook`). |
-| [**belljar**](https://github.com/chrysopoet/belljar) | No-guest-kernel Linux process VM and snapshot-image toolkit in Rust. |
-| [**spile**](https://github.com/chrysopoet/spile) | Secret-substituting egress allowlist proxy for sandboxes, containers, and CI runners. |
+- **Want to run an AI coding agent safely without touching your files?** Start with [**`poet-sandbox`**](https://github.com/chrysopoet/sandbox) (`poet sandbox`).
+- **Want to cut noisy build/test logs before feeding them to an LLM?** Start with [**`poet-filter`**](https://github.com/chrysopoet/filter) (`cargo test 2>&1 | poet filter`).
+- **Want to know if a GGUF or MLX model fits in RAM before downloading or loading it?** Start with [**`poet-fit`**](https://github.com/chrysopoet/fit) (`poet fit ...`).
+- **Want to compare two prompts, models, or commands with real statistics?** Start with [**`poet-eval`**](https://github.com/chrysopoet/eval) (`poet eval ...`).
+- **Want to give a sandbox or CI job API access without exposing secrets?** Start with [**`poet-proxy`**](https://github.com/chrysopoet/proxy) (`poet proxy run --allow ...`).
 
-### Tier-0 Foundation
+---
 
-Zero internal dependencies—adopt individually or compose into larger systems.
+### Stage 1 · Start here (Starter bundle via `poet`)
 
-| Repository | Description |
-|---|---|
-| [**workroom**](https://github.com/chrysopoet/workroom) | Cross-tool project workspaces, per-product data directories, and live-process holds. |
-| [**sequester**](https://github.com/chrysopoet/sequester) | Cross-platform process-tree supervisor and physical memory footprint measurement. |
-| [**touchmark**](https://github.com/chrysopoet/touchmark) | Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries. |
+Five focused tools you can try in under five minutes. Every one works standalone or via `poet <verb>`.
 
-### Hardware Fit, Measurement & Context
+| Repository | CLI / Crate | What it does |
+|---|---|---|
+| [**poet**](https://github.com/chrysopoet/poet) | `poet` (`poet-cli`) | Thin front-door dispatcher (`poet <verb>` → `poet-<verb>`), status overview, and `poet doctor`. |
+| [**sandbox**](https://github.com/chrysopoet/sandbox) | `poet-sandbox` | Hardware-isolated Linux VM and native sandbox for coding agents: copy-on-write diffs, bash checkpoint/rewind, parallel forks, signed receipts, and agent hooks. |
+| [**filter**](https://github.com/chrysopoet/filter) | `poet-filter` | Deterministic pipe filter that cuts noisy command output while preserving every error, panic, and traceback within a character budget. |
+| [**fit**](https://github.com/chrysopoet/fit) | `poet-fit` | Local model fact database and pre-load RAM / KV-cache fit predictor (`poet-fit-calc`) for GGUF and MLX models. |
+| [**eval**](https://github.com/chrysopoet/eval) | `poet-eval` | Reproducible benchmark and evaluation runner with exact statistical comparisons and regression gates. |
+| [**proxy**](https://github.com/chrysopoet/proxy) | `poet-proxy` | Secret-substituting egress allowlist proxy for sandboxes, containers, and CI runners. |
 
-| Repository | Description |
-|---|---|
-| [**ledgerbook**](https://github.com/chrysopoet/ledgerbook) | Reproducible benchmark and evaluation runner with exact statistical comparisons. |
-| [**condenser**](https://github.com/chrysopoet/condenser) | Deterministic pipe filter that cuts noisy command output while preserving every error, panic, and traceback within a character budget. |
-| [**recipebook**](https://github.com/chrysopoet/recipebook) | Local model fact database and pre-load RAM/KV-cache fit predictor (`recipebook-fit`) for GGUF and MLX models. |
-| [**damper**](https://github.com/chrysopoet/damper) | Machine-wide memory and disk admission budget with crash-safe lock permits and priority eviction hints. |
+### Stage 2 · Go further (Blueprints & deeper control)
 
-### Blueprints & Distribution
+Compose multiple blocks into full workflows, gate machine-wide memory across concurrent models and sandboxes, or embed the process VM engine directly.
 
-| Repository | Description |
-|---|---|
-| [**examples**](https://github.com/chrysopoet/examples) | Runnable blueprints composing Chrysopoet building blocks into sandboxed agent runners, parallel evals, and hardware-aware model launchers. |
-| [**homebrew-tap**](https://github.com/chrysopoet/homebrew-tap) | Homebrew tap (`brew install chrysopoet/tap/ampoule`) for prebuilt macOS Apple silicon releases. |
+| Repository | CLI / Crate | What it does |
+|---|---|---|
+| [**examples**](https://github.com/chrysopoet/examples) | Blueprints | Runnable Level 1, Level 2, and Level 3 blueprints composing `poet-*` blocks into sandboxed agent runners, parallel evals, and hardware-aware model launchers. |
+| [**budget**](https://github.com/chrysopoet/budget) | `poet-budget` | Machine-wide memory and disk admission budget with crash-safe lock permits and priority eviction hints. |
+| [**vm**](https://github.com/chrysopoet/vm) | `poet-vm` | No-guest-kernel Linux process VM and snapshot-image toolkit in Rust (powers `poet-sandbox`). |
+| [**homebrew-tap**](https://github.com/chrysopoet/homebrew-tap) | Homebrew tap | Prebuilt macOS Apple silicon formulae for `poet` and every standalone `poet-*` CLI. |
+
+### Stage 3 · Foundation Rust crates
+
+Zero internal dependencies — adopt individually in your own Rust projects or compose into custom local-AI infrastructure.
+
+| Repository | Crate | What it does |
+|---|---|---|
+| [**workspace**](https://github.com/chrysopoet/workspace) | `poet-workspace` | Cross-tool project workspaces, per-product data directories, and live-process holds. |
+| [**proc**](https://github.com/chrysopoet/proc) | `poet-proc` | Cross-platform process-tree supervisor and physical memory footprint measurement. |
+| [**seal**](https://github.com/chrysopoet/seal) | `poet-seal` | Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries. |
 
 ---
 
