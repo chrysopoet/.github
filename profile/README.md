@@ -81,6 +81,9 @@ Zero internal dependencies — adopt individually in your own Rust projects or c
 
 All public repositories are dual-licensed under **MIT OR Apache-2.0**.
 
+<details>
+<summary>Products</summary>
+
 <table>
 <tr>
 <td width="50%" valign="top"><a href="https://github.com/chrysopoet/poet"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/poet.png" width="56" height="56" alt=""><br><strong>poet</strong></a><br>Find installed tools and run them from one command.</td>
@@ -107,5 +110,7 @@ All public repositories are dual-licensed under **MIT OR Apache-2.0**.
 <td width="50%" valign="top"><a href="https://github.com/chrysopoet/seal"><img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/seal.png" width="56" height="56" alt=""><br><strong>seal</strong></a><br>Sign audit records and verify their history.</td>
 </tr>
 </table>
+
+</details>
 
 **Our projects** · [cr8ops](https://github.com/cr8ops) · [Apeiron Garden](https://github.com/apeiron-garden) · [Chrysopoet](https://github.com/chrysopoet) · [Materith](https://github.com/materith) · [Ordinith](https://github.com/ordinith)
