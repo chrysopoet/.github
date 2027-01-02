@@ -60,7 +60,7 @@ Compose multiple blocks into full workflows, embed the process VM engine directl
 
 | Repository | CLI / Crate | What it does |
 |---|---|---|
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/examples.png" width="56" height="56" alt=""><br>**examples**](https://github.com/chrysopoet/examples) | Blueprints | Runnable Level 1, Level 2, and Level 3 blueprints composing `poet-*` blocks (and `velis budget`) into sandboxed agent runners, parallel evals, and hardware-aware model launchers. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/examples.png" width="56" height="56" alt=""><br>**examples**](https://github.com/chrysopoet/examples) | Blueprints | Runnable Level 1, Level 2, and Level 3 blueprints composing `poet-*` blocks (and `order budget`) into sandboxed agent runners, parallel evals, and hardware-aware model launchers. |
 | [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/vm.png" width="56" height="56" alt=""><br>**vm**](https://github.com/chrysopoet/vm) | `poet-vm` | No-guest-kernel Linux process VM and snapshot-image toolkit in Rust (powers `poet-sandbox`). |
 | [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/agent.png" width="56" height="56" alt=""><br>**agent**](https://github.com/chrysopoet/agent) | `poet-agent` | Verified local coding-agent primitives in Rust: exact file edits, resumable sessions, tool-call validation, forced-token action masking, shared-prefix Pass@k rollouts, procedural skill distillation, and trace replay. |
 | [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/lab.png" width="56" height="56" alt=""><br>**lab**](https://github.com/chrysopoet/lab) | `lab-sim`, `lab-virtual-engine`, `lab-arch` | Experimental Rust tools for offline execution-graph simulation, virtual reference inference (`Trace` v3), and weight-free decoder and KV-decode roofline analysis (SWA, TurboQuant, DeepSeek NSA/MoBA, speculative decoding). |
@@ -75,7 +75,7 @@ Zero internal dependencies — adopt individually in your own Rust projects or c
 | [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/workspace.png" width="56" height="56" alt=""><br>**workspace**](https://github.com/chrysopoet/workspace) | `poet-workspace` | Cross-tool project workspaces, per-product data directories, and live-process holds. |
 | [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/seal.png" width="56" height="56" alt=""><br>**seal**](https://github.com/chrysopoet/seal) | `poet-seal` | Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries. |
 
-Cross-platform process supervision and machine-wide memory/disk admission budgeting live upstream in [`ordinith/velis`](https://github.com/ordinith/velis) over [`materith/salum`](https://github.com/materith/salum).
+Cross-platform process supervision and machine-wide memory/disk admission budgeting live upstream in [`ordinith/order`](https://github.com/ordinith/order) over [`materith/matter`](https://github.com/materith/matter).
 
 </details>
 
