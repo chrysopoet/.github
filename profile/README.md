@@ -14,7 +14,7 @@ Install the starter bundle (the `poet` front door plus the five everyday tools):
 brew install chrysopoet/tap/poet
 ```
 
-Or install any single block standalone (`brew install chrysopoet/tap/poet-sandbox`, `poet-filter`, `poet-fit`, `poet-eval`, `poet-proxy`, `poet-budget`).
+Or install any single block standalone (`brew install chrysopoet/tap/poet-sandbox`, `poet-filter`, `poet-fit`, `poet-eval`, `poet-proxy`).
 
 Try a hardware-isolated command in any Git repository, inspect what it wrote, and apply or discard it:
 
@@ -47,25 +47,24 @@ Five focused tools you can try in under five minutes. Every one works standalone
 
 | Repository | CLI / Crate | What it does |
 |---|---|---|
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/poet.png" width="56" height="56" alt=""><br>**poet**](https://github.com/chrysopoet/poet) | `poet` (`poet-cli`) | Thin front-door dispatcher (`poet <verb>` → `poet-<verb>`), status overview, and `poet doctor`. |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/sandbox.png" width="56" height="56" alt=""><br>**sandbox**](https://github.com/chrysopoet/sandbox) | `poet-sandbox` | Hardware-isolated Linux VM and native sandbox for coding agents: copy-on-write diffs, bash checkpoint/rewind, parallel forks, signed receipts, and agent hooks. |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/filter.png" width="56" height="56" alt=""><br>**filter**](https://github.com/chrysopoet/filter) | `poet-filter` | Deterministic pipe filter that cuts noisy command output while preserving every error, panic, and traceback within a character budget. |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/fit.png" width="56" height="56" alt=""><br>**fit**](https://github.com/chrysopoet/fit) | `poet-fit` | Local model fact database and pre-load RAM / KV-cache fit predictor (`poet-fit-calc`) for GGUF and MLX models. |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/eval.png" width="56" height="56" alt=""><br>**eval**](https://github.com/chrysopoet/eval) | `poet-eval` | Reproducible benchmark and evaluation runner with exact statistical comparisons and regression gates. |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/proxy.png" width="56" height="56" alt=""><br>**proxy**](https://github.com/chrysopoet/proxy) | `poet-proxy` | Secret-substituting egress allowlist proxy for sandboxes, containers, and CI runners. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/poet.png" width="56" height="56" alt=""><br>**poet**](https://github.com/chrysopoet/poet) | `poet` (`poet-cli`) | Thin front-door dispatcher (`poet <verb>` → `poet-<verb>`), status overview, `poet list`, and `poet doctor`. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/sandbox.png" width="56" height="56" alt=""><br>**sandbox**](https://github.com/chrysopoet/sandbox) | `poet-sandbox` | Hardware-isolated Linux VM and native sandbox for coding agents: copy-on-write diffs, bash checkpoint/rewind, parallel forks, signed Ed25519 + ML-DSA-65 receipts, compound shell `exec`, agent hooks, and MCP server. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/filter.png" width="56" height="56" alt=""><br>**filter**](https://github.com/chrysopoet/filter) | `poet-filter` | Deterministic pipe filter (unified batch/streaming SWAR engine) that cuts noisy command output while preserving every error, panic, and traceback within a character budget, plus locator-backed evidence projections. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/fit.png" width="56" height="56" alt=""><br>**fit**](https://github.com/chrysopoet/fit) | `poet-fit` | Local model fact database and pre-load RAM / KV-cache fit predictor (`poet-fit-calc`) for GGUF and MLX models, including hybrid, sliding-window, sub-4-bit/TurboQuant, and block-sparse (DeepSeek NSA / MoBA) decode rooflines. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/eval.png" width="56" height="56" alt=""><br>**eval**](https://github.com/chrysopoet/eval) | `poet-eval` | Reproducible benchmark and evaluation runner (`poet-eval quick` + declarative TOML specs) with exact statistical comparisons, LLM-serving quality gates, tokenizer-invariant BPB / centered CORE metrics, and regression gates. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/proxy.png" width="56" height="56" alt=""><br>**proxy**](https://github.com/chrysopoet/proxy) | `poet-proxy` | Secret-substituting egress allowlist proxy with post-quantum `X25519MLKEM768` TLS inspection for sandboxes, containers, and CI runners. |
 
 ### Stage 2 · Go further (Blueprints & deeper control)
 
-Compose multiple blocks into full workflows, gate machine-wide memory across concurrent models and sandboxes, or embed the process VM engine directly.
+Compose multiple blocks into full workflows, embed the process VM engine directly, or build verified local coding agents and architecture simulations.
 
 | Repository | CLI / Crate | What it does |
 |---|---|---|
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/examples.png" width="56" height="56" alt=""><br>**examples**](https://github.com/chrysopoet/examples) | Blueprints | Runnable Level 1, Level 2, and Level 3 blueprints composing `poet-*` blocks into sandboxed agent runners, parallel evals, and hardware-aware model launchers. |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/budget.png" width="56" height="56" alt=""><br>**budget**](https://github.com/chrysopoet/budget) | `poet-budget` | Machine-wide memory and disk admission budget with crash-safe lock permits and priority eviction hints. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/examples.png" width="56" height="56" alt=""><br>**examples**](https://github.com/chrysopoet/examples) | Blueprints | Runnable Level 1, Level 2, and Level 3 blueprints composing `poet-*` blocks (and `velis budget`) into sandboxed agent runners, parallel evals, and hardware-aware model launchers. |
 | [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/vm.png" width="56" height="56" alt=""><br>**vm**](https://github.com/chrysopoet/vm) | `poet-vm` | No-guest-kernel Linux process VM and snapshot-image toolkit in Rust (powers `poet-sandbox`). |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/agent.png" width="56" height="56" alt=""><br>**agent**](https://github.com/chrysopoet/agent) | `poet-agent` | Build local coding agents with resumable sessions, precise file edits, tool-call validation, and trace replay. |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/lab.png" width="56" height="56" alt=""><br>**lab**](https://github.com/chrysopoet/lab) | `lab-sim`, `lab-virtual-engine`, `lab-arch` | Experimental Rust tools for simulating inference and comparing decoder architectures without loading model weights. |
-| [**homebrew-tap**](https://github.com/chrysopoet/homebrew-tap) | Homebrew tap | Prebuilt macOS Apple silicon formulae for `poet` and every standalone `poet-*` CLI. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/agent.png" width="56" height="56" alt=""><br>**agent**](https://github.com/chrysopoet/agent) | `poet-agent` | Verified local coding-agent primitives in Rust: exact file edits, resumable sessions, tool-call validation, forced-token action masking, shared-prefix Pass@k rollouts, procedural skill distillation, and trace replay. |
+| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/lab.png" width="56" height="56" alt=""><br>**lab**](https://github.com/chrysopoet/lab) | `lab-sim`, `lab-virtual-engine`, `lab-arch` | Experimental Rust tools for offline execution-graph simulation, virtual reference inference (`Trace` v3), and weight-free decoder and KV-decode roofline analysis (SWA, TurboQuant, DeepSeek NSA/MoBA, speculative decoding). |
+| [**homebrew-tap**](https://github.com/chrysopoet/homebrew-tap) | Homebrew tap | Prebuilt macOS Apple silicon formulae for `poet` and standalone `poet-*` CLIs. |
 
 ### Stage 3 · Foundation Rust crates
 
@@ -74,8 +73,9 @@ Zero internal dependencies — adopt individually in your own Rust projects or c
 | Repository | Crate | What it does |
 |---|---|---|
 | [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/workspace.png" width="56" height="56" alt=""><br>**workspace**](https://github.com/chrysopoet/workspace) | `poet-workspace` | Cross-tool project workspaces, per-product data directories, and live-process holds. |
-| [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/proc.png" width="56" height="56" alt=""><br>**proc**](https://github.com/chrysopoet/proc) | `poet-proc` | Cross-platform process-tree supervisor and physical memory footprint measurement. |
 | [<img src="https://raw.githubusercontent.com/chrysopoet/.github/main/profile/avatars/seal.png" width="56" height="56" alt=""><br>**seal**](https://github.com/chrysopoet/seal) | `poet-seal` | Hash-chained Ed25519 + ML-DSA-65 signed audit records for Rust libraries. |
+
+Cross-platform process supervision and machine-wide memory/disk admission budgeting live upstream in [`ordinith/velis`](https://github.com/ordinith/velis) over [`materith/salum`](https://github.com/materith/salum).
 
 </details>
 
